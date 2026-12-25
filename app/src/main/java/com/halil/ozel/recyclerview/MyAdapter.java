@@ -1,133 +1,84 @@
 package com.halil.ozel.recyclerview;
 
 import android.content.Context;
-import android.support.annotation.NonNull;
-import android.support.v7.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import java.util.ArrayList;
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
+import java.util.List;
 
 public class MyAdapter extends RecyclerView.Adapter<MyAdapter.MyViewHolder> {
 
+    private final List<Manzara> data;
+    private final LayoutInflater inflater;
 
-     ArrayList<Manzara> mDataList; // Manzara türünde bir ArrayList tanımı
-     LayoutInflater inflater; // LayoutInflater nesnesi tanımı
-
-     // 2 parametre alan bir constructor metodu tanımlandı.İnflate işlemi yap
-    public MyAdapter(Context context, ArrayList<Manzara> data) {
-
-       // inflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
-        inflater = LayoutInflater.from(context);
-
-        this.mDataList = data;
+    public MyAdapter(Context context, List<Manzara> data) {
+        this.inflater = LayoutInflater.from(context);
+        this.data = data;
     }
 
-    // inflate işlemi yapılan yapıyı ekleme işlemi yapılıyor.
+    // Creates the view of a row. RecyclerView calls this only until it has enough rows to recycle.
     @NonNull
     @Override
-    public MyViewHolder onCreateViewHolder(@NonNull ViewGroup viewGroup, int i) {
-
-        View v = inflater.inflate(R.layout.list_item,viewGroup,false);
-        MyViewHolder holder = new MyViewHolder(v);
-
-        return holder;
+    public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        return new MyViewHolder(inflater.inflate(R.layout.list_item, parent, false));
     }
 
+    // Fills a new or recycled row with the data at this position.
     @Override
-    public void onBindViewHolder(@NonNull MyViewHolder myViewHolder, int i) {
-
-        Manzara tiklanilanResim = mDataList.get(i);
-        myViewHolder.setData(tiklanilanResim,i);
-
-    }
-
-    // item silme işlemleri
-    public void deleteItem(int position){
-        mDataList.remove(position); // elemanı listeden sil
-        notifyItemRemoved(position); // elemanı ekrandan sil
-        notifyItemRangeChanged(position,mDataList.size()); // silinen elemanla birlikte item değerlerini güncelle.
-
-    }
-
-
-
-    // item ekleme işlemleri
-    public void addItem(int position,Manzara kopyalanacakManzara){
-
-        mDataList.add(position,kopyalanacakManzara); // elemanı listeye ekle.
-        notifyItemInserted(position); // elemanı ekrana ekle
-        notifyItemRangeChanged(position,mDataList.size()); // eklenen elemanla birlikte item değerlerini güncelle.
-
-        // notifyDataSetChanged(); değişlikleri inceler ve tekrardan işlemleri alır. Animasyon bulunmaz.
+    public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
+        holder.bind(data.get(position));
     }
 
     @Override
     public int getItemCount() {
-        return mDataList.size(); // recyclerView'da ne kadar eleman var onu belirttik.
+        return data.size();
     }
 
+    class MyViewHolder extends RecyclerView.ViewHolder {
 
+        private final TextView title;
+        private final TextView description;
+        private final ImageView image;
 
-    class MyViewHolder extends RecyclerView.ViewHolder{
-
-        TextView mManzaraBaslik,mManzaraAciklama;
-        ImageView mManzaraResmi,mSilResmi,mKopyalaResmi;
-        int pozisyon = 0;
-        Manzara copyManzara;
-
-        // itemlarda ne tip işlemler yapılacak onu belirtiyoruz.
-        public MyViewHolder(@NonNull View itemView) {
-
+        MyViewHolder(@NonNull View itemView) {
             super(itemView);
+            title = itemView.findViewById(R.id.manzara_baslik);
+            description = itemView.findViewById(R.id.manzara_aciklama);
+            image = itemView.findViewById(R.id.manzara_resim);
 
-            //elemanlar bulundu.
-            mManzaraBaslik = itemView.findViewById(R.id.manzara_baslik);
-            mManzaraAciklama = itemView.findViewById(R.id.manzara_aciklama);
-            mManzaraResmi = itemView.findViewById(R.id.manzara_ekle);
-            mSilResmi = itemView.findViewById(R.id.manzara_sil);
-            mKopyalaResmi = itemView.findViewById(R.id.manzara_resim);
-
-            // butona tıklanınca item ekleme işlemi yap
-            mManzaraResmi.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View view) {
-
-                    addItem(pozisyon,copyManzara); // metod çağrılıp pozisyon ve manzara item değeri verildi.
-                }
-            });
-
-
-            // butona tıklanınca silme işlemini yap.
-            mSilResmi.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View view) {
-                    deleteItem(pozisyon); // metod çağrılıp pozisyon değeri verildi.
-                }
-            });
-
-
-
-
-
+            itemView.findViewById(R.id.manzara_ekle).setOnClickListener(view -> copyItem());
+            itemView.findViewById(R.id.manzara_sil).setOnClickListener(view -> deleteItem());
         }
 
-        // her bir cell'de bulunan verileri değiştirme metodu
-        public void setData(Manzara tiklanilanResim, int i) {
+        void bind(Manzara landscape) {
+            title.setText(landscape.title());
+            description.setText(landscape.description());
+            image.setImageResource(landscape.imageId());
+        }
 
-            // manzaraya ait resimlerin,açıklamaların,adların atandağı yerdir.
-            this.mManzaraBaslik.setText(tiklanilanResim.getBaslik());
-            this.mManzaraAciklama.setText(tiklanilanResim.getTanim());
-            this.mKopyalaResmi.setImageResource(tiklanilanResim.getImageID());
-            this.pozisyon=i;
-            this.copyManzara = tiklanilanResim;
+        // Ask for the position when the user taps. A position that was saved in onBindViewHolder
+        // is wrong as soon as another row is added or removed.
+        private void copyItem() {
+            int position = getBindingAdapterPosition();
+            if (position != RecyclerView.NO_POSITION) {
+                data.add(position + 1, data.get(position));
+                notifyItemInserted(position + 1);
+            }
+        }
+
+        // The position is NO_POSITION while the row is being removed, for example on a double tap.
+        private void deleteItem() {
+            int position = getBindingAdapterPosition();
+            if (position != RecyclerView.NO_POSITION) {
+                data.remove(position);
+                notifyItemRemoved(position);
+            }
         }
     }
-
-
-
-
 }

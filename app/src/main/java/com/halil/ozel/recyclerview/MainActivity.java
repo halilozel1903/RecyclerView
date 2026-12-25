@@ -1,91 +1,63 @@
 package com.halil.ozel.recyclerview;
 
-import android.support.v7.app.AppCompatActivity;
+import android.graphics.Color;
 import android.os.Bundle;
-import android.support.v7.widget.GridLayoutManager;
-import android.support.v7.widget.LinearLayoutManager;
-import android.support.v7.widget.RecyclerView;
-import android.support.v7.widget.StaggeredGridLayoutManager;
 import android.view.Menu;
 import android.view.MenuItem;
 
+import androidx.activity.EdgeToEdge;
+import androidx.activity.SystemBarStyle;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.StaggeredGridLayoutManager;
+
 public class MainActivity extends AppCompatActivity {
 
-    RecyclerView recyclerView; // recyclerView tanımlaması
+    private RecyclerView recyclerView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        EdgeToEdge.enable(this, SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT));
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        recyclerView = findViewById(R.id.recyclerView); // tanımlanan veriyi bulma
-        MyAdapter myAdapter = new MyAdapter(this, Manzara.getData()); // adapter oluşturma
-        recyclerView.setAdapter(myAdapter); // RecyclerView'e adapter'i ekle
+        recyclerView = findViewById(R.id.recyclerView);
 
-
-        // LayoutManager oluştur. Özelliklerini ayarladık.
-        LinearLayoutManager linearLayoutManager = new LinearLayoutManager(this);
-        linearLayoutManager.setOrientation(LinearLayoutManager.VERTICAL); // dikey olacak
-        recyclerView.setLayoutManager(linearLayoutManager); // eklendi.
-
+        // The adapter supplies the rows, the layout manager places them on the screen.
+        recyclerView.setAdapter(new MyAdapter(this, Manzara.getData()));
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
     }
 
-    // Menu olusturma işlemi yapıldı.
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.layout_menu, menu); // menuyu tanıttık.
-        return super.onCreateOptionsMenu(menu);
+        getMenuInflater().inflate(R.menu.layout_menu, menu);
+        return true;
     }
 
-
-    // menude bulunan elemanlara tıklanınca ne olması gerekiyor onlarla ilgili işlemler
+    // Each menu item switches the list to another layout manager.
     @Override
-    public boolean onOptionsItemSelected(MenuItem item)
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        int id = item.getItemId();
 
-    {
-
-        int id = item.getItemId(); // id değerleri alındı.
-
-
-        // id değerleri karşılaştırılıyor.
-        switch (id) {
-
-            case R.id.linearViewHorizontal:
-                LinearLayoutManager linearLayoutHorizontalManager = new LinearLayoutManager(this);
-                linearLayoutHorizontalManager.setOrientation(LinearLayoutManager.HORIZONTAL);
-                recyclerView.setLayoutManager(linearLayoutHorizontalManager);
-                break;
-
-            case R.id.linearViewVertical:
-                LinearLayoutManager linearLayoutVerticalManager = new LinearLayoutManager(this);
-                linearLayoutVerticalManager.setOrientation(LinearLayoutManager.VERTICAL);
-                recyclerView.setLayoutManager(linearLayoutVerticalManager);
-                break;
-
-            case R.id.gridView:
-                GridLayoutManager gridLayoutManager = new GridLayoutManager(this, 3);
-                recyclerView.setLayoutManager(gridLayoutManager);
-                break;
-
-            case R.id.staggeredViewHorizontal:
-
-                StaggeredGridLayoutManager staggeredGridLayoutManager = new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.HORIZONTAL);
-                recyclerView.setLayoutManager(staggeredGridLayoutManager);
-
-                break;
-
-
-            case R.id.staggeredViewVertical:
-
-                StaggeredGridLayoutManager staggeredGridLayoutManager2 = new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL);
-                recyclerView.setLayoutManager(staggeredGridLayoutManager2);
-
-
-                break;
-
-
+        RecyclerView.LayoutManager layoutManager;
+        if (id == R.id.linearViewHorizontal) {
+            layoutManager = new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false);
+        } else if (id == R.id.linearViewVertical) {
+            layoutManager = new LinearLayoutManager(this);
+        } else if (id == R.id.gridView) {
+            layoutManager = new GridLayoutManager(this, 3);
+        } else if (id == R.id.staggeredViewHorizontal) {
+            layoutManager = new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.HORIZONTAL);
+        } else if (id == R.id.staggeredViewVertical) {
+            layoutManager = new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL);
+        } else {
+            return super.onOptionsItemSelected(item);
         }
 
-        return super.onOptionsItemSelected(item);
+        recyclerView.setLayoutManager(layoutManager);
+        return true;
     }
 }

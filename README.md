@@ -1,20 +1,36 @@
-# Recycler View Kullanımı
+# RecyclerView
 
-## Recycler View Nedir ?
+[![CI](https://github.com/halilozel1903/RecyclerView/actions/workflows/ci.yml/badge.svg)](https://github.com/halilozel1903/RecyclerView/actions/workflows/ci.yml)
 
-List View sınıfına oldukça benzemektedir. Recycler View, verileri kullanıcıya scroll edebilecek liste içerisinde sunar. <br>
-List View ile kıyaslandığında birçok avantajı bulunmaktadır. Recycler View'ın bir listeyi oluşturan View'ları daha verimli
-düzenlemesi ve ListView'ın aksine ekranı scroll ederken ekran dışında kalmış View'ları yeniden oluşturmak yerine,önceden
-oluşturulmuş View'ları geri dönüşümlü kullanarak tekrar geri getirdiği için daha az sistem kaynakları kullanır ve daha yüksek
-bir performans gösterir. Recycler(geri dönüşüm) adınıda buradan alır. Bu özellik özellikle büyük veri listelemelerinde kayda değer bir performans artışı ve kullanım kolaylığı sağlar.
+A small Java app that shows one list of landscapes with each of the layout managers that ship with `RecyclerView`. Rows can be copied and deleted, so it also shows how to keep an adapter and its data in step.
 
-ListView'dan farklı olarak, Recycler View ayrıca sahip olduğu 3 layout manager sayesinde listedeki elemanların kullanıcıya
-gösterilme şeklini seçme ve düzenleme seçeneği sunar.
+<!-- shots -->
 
-1. LinearLayoutManager : Liste elemanları horizontal(dikey) ya da vertical(yatay) scroll list içerisinde gösterilir.
+## Why RecyclerView
 
-2. GridLayoutManager : Liste elemanları grid(ızgara) formatında gösterilir. GridLayoutManager en iyi kullanımı gösterilecek
-elemanlar tek boy standart bir şekildedir.
+Like `ListView`, `RecyclerView` shows a scrolling list. The difference is in the name: when a row scrolls off the screen, its view is recycled for the next row that scrolls in, instead of being created again. That keeps long lists smooth and light on memory. How the rows are arranged is not fixed either. A layout manager decides it, and you can swap it at runtime.
 
-3. StaggeredGridLayoutManager : Liste elemanları staggered(çapraz) grid formatında sunulur. StaggeredGridLayoutManager en iyi
-kullanımı gösterilecek elemanlar tek boy ve standart bir şekilde olanlardır.
+| Layout manager | Arrangement |
+| --- | --- |
+| `LinearLayoutManager` | One row after another, scrolling vertically or horizontally |
+| `GridLayoutManager` | A grid of cells, best when all items have the same size |
+| `StaggeredGridLayoutManager` | A grid whose items may have different sizes |
+
+Choose one from the overflow menu in the app.
+
+## Worth reading in the code
+
+- `MyAdapter` asks the holder for `getBindingAdapterPosition()` at the moment of the tap. A position that was saved while binding is wrong as soon as another row has been added or removed.
+- `notifyItemInserted` and `notifyItemRemoved` change one row and animate it. `notifyDataSetChanged` would redraw the whole list.
+
+## Run it
+
+Open the project in a current Android Studio and run the `app` configuration, or build it from the command line with JDK 21:
+
+```bash
+git clone https://github.com/halilozel1903/RecyclerView.git
+cd RecyclerView
+./gradlew installDebug
+```
+
+The app needs Android 7.0 (API 24) or newer.

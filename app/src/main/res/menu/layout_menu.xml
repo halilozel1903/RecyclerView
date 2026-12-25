@@ -7,24 +7,24 @@
 
 
     <item android:id="@+id/linearViewHorizontal"
-        android:title="Linear View Horizontal"
+        android:title="@string/linear_horizontal"
         app:showAsAction="never"/>
 
     <item android:id="@+id/linearViewVertical"
-        android:title="Linear View Vertical"
+        android:title="@string/linear_vertical"
         app:showAsAction="never"/>
 
     <item android:id="@+id/gridView"
-        android:title="Grid View"
+        android:title="@string/grid"
         app:showAsAction="never"/>
 
     <item android:id="@+id/staggeredViewHorizontal"
-        android:title="Staggered View Horizontal"
+        android:title="@string/staggered_horizontal"
         app:showAsAction="never"/>
 
 
     <item android:id="@+id/staggeredViewVertical"
-        android:title="Staggered View Vertical"
+        android:title="@string/staggered_vertical"
         app:showAsAction="never"/>
 
 

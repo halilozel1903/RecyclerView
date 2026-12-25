@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.v7.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_marginLeft="5dp"
-    android:layout_marginRight="5dp"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_marginStart="5dp"
+    android:layout_marginEnd="5dp"
     android:layout_marginTop="5dp"
     app:cardCornerRadius="5dp"
     android:id="@+id/rootCardView">
@@ -21,7 +22,9 @@
             android:id="@+id/manzara_resim"
             android:layout_width="60dp"
             android:layout_height="60dp"
-            android:src="@drawable/ic_launcher_background" />
+            android:contentDescription="@null"
+            android:scaleType="centerCrop"
+            tools:src="@drawable/manzara1" />
 
 
         <LinearLayout
@@ -35,7 +38,7 @@
                 android:id="@+id/manzara_baslik"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Manzara "
+                tools:text="Landscape"
                 android:textStyle="bold"
                 android:textSize="24sp"
                 android:layout_margin="6dp"
@@ -45,10 +48,10 @@
                 android:id="@+id/manzara_aciklama"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Manzara "
+                tools:text="Description"
                 android:textStyle="italic"
                 android:textSize="14sp"
-                android:layout_marginLeft="6dp"
+                android:layout_marginStart="6dp"
                 />
 
 
@@ -65,18 +68,20 @@
 
             <ImageView
                 android:id="@+id/manzara_sil"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_margin="6dp"
-                android:tint="@android:color/holo_blue_dark"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:padding="6dp"
+                android:contentDescription="@string/delete"
+                app:tint="@android:color/holo_blue_dark"
                 android:src="@android:drawable/ic_menu_delete"
                 />
 
             <ImageView
                 android:id="@+id/manzara_ekle"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_margin="6dp"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:padding="6dp"
+                android:contentDescription="@string/copy"
                 android:src="@android:drawable/ic_input_add"
                 />
 
@@ -93,4 +98,4 @@
 
 
 
-</android.support.v7.widget.CardView>
+</androidx.cardview.widget.CardView>
