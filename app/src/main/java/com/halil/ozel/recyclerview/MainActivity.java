@@ -17,17 +17,22 @@ import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 public class MainActivity extends AppCompatActivity {
 
     private RecyclerView recyclerView;
+    private MyAdapter adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        EdgeToEdge.enable(this, SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT));
+        // Light icons on the dark app bar, dark icons on the light content at the bottom.
+        EdgeToEdge.enable(this,
+                SystemBarStyle.dark(Color.TRANSPARENT),
+                SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT));
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
         recyclerView = findViewById(R.id.recyclerView);
 
         // The adapter supplies the rows, the layout manager places them on the screen.
-        recyclerView.setAdapter(new MyAdapter(this, Manzara.getData()));
+        adapter = new MyAdapter(this, Manzara.getData());
+        recyclerView.setAdapter(adapter);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
     }
 
@@ -43,20 +48,25 @@ public class MainActivity extends AppCompatActivity {
         int id = item.getItemId();
 
         RecyclerView.LayoutManager layoutManager;
+        int itemStyle = MyAdapter.TILE;
         if (id == R.id.linearViewHorizontal) {
             layoutManager = new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false);
+            itemStyle = MyAdapter.FIXED_WIDTH_TILE;
         } else if (id == R.id.linearViewVertical) {
             layoutManager = new LinearLayoutManager(this);
+            itemStyle = MyAdapter.ROW;
         } else if (id == R.id.gridView) {
-            layoutManager = new GridLayoutManager(this, 3);
+            layoutManager = new GridLayoutManager(this, 2);
         } else if (id == R.id.staggeredViewHorizontal) {
             layoutManager = new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.HORIZONTAL);
+            itemStyle = MyAdapter.FIXED_WIDTH_TILE;
         } else if (id == R.id.staggeredViewVertical) {
             layoutManager = new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL);
         } else {
             return super.onOptionsItemSelected(item);
         }
 
+        adapter.setItemStyle(itemStyle);
         recyclerView.setLayoutManager(layoutManager);
         return true;
     }

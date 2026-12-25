@@ -1,5 +1,6 @@
 package com.halil.ozel.recyclerview;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -14,19 +15,43 @@ import java.util.List;
 
 public class MyAdapter extends RecyclerView.Adapter<MyAdapter.MyViewHolder> {
 
+    /** A row that fills the width of the list. */
+    public static final int ROW = 0;
+    /** A tile with the image on top. The grid decides its width. */
+    public static final int TILE = 1;
+    /** A tile for lists that scroll sideways, where nothing else limits the width. */
+    public static final int FIXED_WIDTH_TILE = 2;
+
     private final List<Manzara> data;
     private final LayoutInflater inflater;
+    private int itemStyle = ROW;
 
     public MyAdapter(Context context, List<Manzara> data) {
         this.inflater = LayoutInflater.from(context);
         this.data = data;
     }
 
+    @SuppressLint("NotifyDataSetChanged") // Every item gets another view, so all of them change.
+    public void setItemStyle(int itemStyle) {
+        this.itemStyle = itemStyle;
+        notifyDataSetChanged();
+    }
+
+    // Items are only recycled for items with the same view type.
+    @Override
+    public int getItemViewType(int position) {
+        return itemStyle;
+    }
+
     // Creates the view of a row. RecyclerView calls this only until it has enough rows to recycle.
     @NonNull
     @Override
     public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        return new MyViewHolder(inflater.inflate(R.layout.list_item, parent, false));
+        View view = inflater.inflate(viewType == ROW ? R.layout.list_item : R.layout.tile_item, parent, false);
+        if (viewType == FIXED_WIDTH_TILE) {
+            view.getLayoutParams().width = parent.getResources().getDimensionPixelSize(R.dimen.tile_width);
+        }
+        return new MyViewHolder(view);
     }
 
     // Fills a new or recycled row with the data at this position.
