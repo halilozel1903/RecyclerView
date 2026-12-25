@@ -4,7 +4,9 @@
 
 A small Java app that shows one list of landscapes with each of the layout managers that ship with `RecyclerView`. Rows can be copied and deleted, so it also shows how to keep an adapter and its data in step.
 
-<!-- shots -->
+| Linear | Grid | Staggered, vertical | Staggered, horizontal |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/linear-vertical.png" width="220" alt="Linear"> | <img src="docs/screenshots/grid.png" width="220" alt="Grid"> | <img src="docs/screenshots/staggered-vertical.png" width="220" alt="Staggered, vertical"> | <img src="docs/screenshots/staggered-horizontal.png" width="220" alt="Staggered, horizontal"> |
 
 ## Why RecyclerView
 
