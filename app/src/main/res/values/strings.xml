@@ -1,3 +1,10 @@
 <resources>
     <string name="app_name">RecyclerView</string>
+    <string name="copy">Copy</string>
+    <string name="delete">Delete</string>
+    <string name="linear_horizontal">Linear Horizontal</string>
+    <string name="linear_vertical">Linear Vertical</string>
+    <string name="grid">Grid</string>
+    <string name="staggered_horizontal">Staggered Horizontal</string>
+    <string name="staggered_vertical">Staggered Vertical</string>
 </resources>
